@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>プライバシーポリシー | NCS-Rainbow</title>
+<link rel="stylesheet" href="./assets-046746d393587b02/app/legal.css">
+</head>
+<body>
+<header><nav aria-label="サイト内">
+<a href="./"><img src="./lease-icon-192.png" width="36" height="36" alt="">NCS-Rainbow</a>
+<a href="./terms.html">利用規約</a>
+</nav></header>
+<main>
+<h1>プライバシーポリシー</h1>
+<time datetime="2027-01-01">2027年1月1日 制定</time>
+<p class="summary">NCS-Rainbow は、車両リースの契約と手続きを管理するブラウザ完結型のアプリです。業務データの処理は端末内で行い、ブラウザから Google のサービスや利用者が選択した保存先に直接接続します。アプリ提供者の独自サーバーを経由しません。</p>
+<h2>Google から取得する情報と目的</h2>
+<ul>
+<li><strong>ログイン情報</strong>　アカウントの識別子、メールアドレス、確認状態、表示名を、本人確認、接続先の表示、アカウントごとのデータの分離に使います。</li>
+<li><strong>Google Drive</strong>　アプリが作成またはアクセスを許可されたファイルとフォルダを読み書きします。契約、顧客・車両情報、会社設定、案件、工程、下書き、送受信の記録、返信の既読状態を保存・同期し、復旧用の世代を管理します。保存前にはアカウントの空き容量を確認します。</li>
+<li><strong>Gmail の読み取り</strong>　読み取り権限はメールボックス全体に及びます。NCS との送受信や返信を特定するため、変更履歴、メール ID、宛先・差出人、件名、日時などを照合します。対象メールの本文と添付を、履歴の表示、工程の更新、返信の確認、選択したバックアップに利用します。</li>
+<li><strong>Gmail の送信</strong>　利用者が確認した宛先に、業務用アカウントから依頼、返信、添付書類を送信します。アプリ内での既読操作で Gmail 本体の既読状態は変更しません。</li>
+</ul>
+<h2>情報の保存先と期間</h2>
+<p>契約データは業務用アカウントの Google Drive、メールは Gmail に保存されます。同じアカウントを使う端末間で、業務データやアプリ内の既読状態を共有します。事業所の管理方針に沿って、必要な期間だけ保管してください。</p>
+<p>再表示と同期のため、ブラウザの IndexedDB に契約データのコピー、下書き、メールの一部、同期・再試行情報を保存します。メール本文等のキャッシュは最大500件、合計50 MiBまでです。端末の識別子や接続設定はブラウザに残ります。</p>
+<p>業務用のアクセストークンはメモリとタブ単位の一時領域（sessionStorage）に保持し、ログアウトや失効時に消去します。同じタブでの再開用に画面の識別情報、再ログイン用にメールアドレスと接続設定を保持します。共有端末ではタブを閉じる前にログアウトしてください。</p>
+<h2>外部サービスとバックアップ</h2>
+<p>送信した内容は宛先と CC の受信者に届きます。バックアップを設定した場合は、選択した端末、別の Google Drive または Dropbox に、設定に従い手動または自動で保存します。完全保全を選ぶと、対象メールの本文と添付も含まれます。保存先の権限を制限し、暗号化を利用してください。</p>
+<p>アプリの静的ファイルは GitHub Pages から配信されます。配信や外部サービスへの接続時には、各サービスが IP アドレスなどの通信情報を取り扱います。各サービスにはその提供者のプライバシーポリシーが適用されます。</p>
+<h2>Google ユーザーデータの利用制限</h2>
+<p>NCS-Rainbow は、Google API から取得した情報の利用と他のアプリへの移転について、Limited Use（限定利用）の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> および <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace のユーザーデータに関するポリシー</a>に従います。</p>
+<p>取得情報とその派生データは、ここに記載した利用者向け機能に限って使います。販売、広告、信用力の判定、融資判断、AI モデルの学習には使いません。提供者は、利用者が同意した機能の提供や、安全確保・法令遵守のために必要な場合を除き、第三者に移転しません。提供者による閲覧は、対象を指定した明示的な同意がある場合、安全確保または法令遵守に必要な場合に限ります。</p>
+<h2>アクセスの解除とデータの削除</h2>
+<ul>
+<li>端末のコピーを消すには「設定」から「キャッシュを消去してログアウト」を選びます。端末固有の設定も消す場合は、ブラウザでこのサイトのデータを削除してください。</li>
+<li>Google へのアクセスは <a href="https://myaccount.google.com/connections">Google アカウントの接続管理</a>から解除できます。別のバックアップ用アカウントや Dropbox の連携も各サービスで解除してください。</li>
+<li>ログアウトや連携解除の後も、クラウド上のデータやバックアップは残ります。削除する場合は、ほかの端末への影響を事業所で確認し、Drive の管理フォルダと退避ファイル、Gmail のメール、各保存先のバックアップを個別に削除し、必要に応じてゴミ箱も空にしてください。</li>
+</ul>
+<h2>お問い合わせと変更</h2>
+<p>情報の訂正、削除、アクセス権については事業所の管理者へ、アプリの取り扱いに関するお問い合わせは Google の同意画面に表示されるサポート窓口へご連絡ください。利用目的や取得対象を変更する際は、このページで内容をお知らせし、新たな利用を始める前に同意を求めます。</p>
+</main>
+<footer><a href="./">アプリに戻る</a><a href="./terms.html">利用規約</a></footer>
+</body>
+</html>

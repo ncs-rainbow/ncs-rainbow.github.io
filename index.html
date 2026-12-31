@@ -11,12 +11,12 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-b2c147973ab05d6c/app/style.css">
+<link rel="stylesheet" href="./assets-046746d393587b02/app/style.css">
 <script async src="https://accounts.google.com/gsi/client"></script>
-<script type="module" src="./assets-b2c147973ab05d6c/app/main.js"></script>
+<script type="module" src="./assets-046746d393587b02/app/main.js"></script>
 </head>
 <body>
-<main class="access" id="access">
+<main class="access" id="access" hidden>
 <div class="access-panel" id="guide">
 <header class="access-brand">
 <img src="./lease-icon-192.png" width="50" height="50" alt="">
@@ -24,6 +24,8 @@
 <button type="button" id="guide-exit" hidden>アプリに戻る</button>
 </header>
 <div id="setup-shortcut">
+<p id="setup-relogin-help" hidden>ログインの有効期限が切れました。<span>再ログインすると元の画面に戻ります。</span></p>
+<button type="button" id="setup-relogin" class="button primary" aria-describedby="setup-relogin-help" hidden><span id="setup-relogin-email"></span> で<span class="relogin-action">再ログイン（1 クリック）</span></button>
 <button type="button" id="setup-existing" class="button primary" disabled aria-label="Google でログイン（設定済み・2台目以降の方）"><span>Google でログイン</span><span>（設定済み・2台目以降の方）</span></button>
 <p>会社情報を登録したアカウントで、すぐに業務を始められます。</p>
 </div>
@@ -141,10 +143,14 @@
 <p id="setup-done" role="status" hidden></p>
 <div class="setup-actions"><button type="button" class="button secondary" data-next="2">戻る</button><button type="button" id="setup-finish" class="button secondary">後で設定して利用を開始</button></div>
 </section>
-<noscript>ご利用には JavaScript を有効にしてください。</noscript>
 </div>
+<footer class="setup-links">
+<a href="./privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+<a href="./terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>
+</footer>
 </div>
 </main>
+<noscript>ご利用には JavaScript を有効にしてください。</noscript>
 <dialog id="session-expired" class="operations-dialog" aria-labelledby="session-title" aria-describedby="session-help">
 <div class="operations-form">
 <h2 id="session-title">ログインの有効期限が切れました</h2>
