@@ -11,9 +11,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-b413ae9c6b17c338/app/style.css">
-<script async src="https://accounts.google.com/gsi/client"></script>
-<script type="module" src="./assets-b413ae9c6b17c338/app/main.js"></script>
+<link rel="stylesheet" href="./assets-2035ae0f810db01f/app/style.css">
+<script type="module" src="./assets-2035ae0f810db01f/app/main.js"></script>
 </head>
 <body>
 <main class="access" id="access" hidden>
@@ -27,7 +26,7 @@
 <p id="setup-relogin-help" hidden>ログインの有効期限が切れました。<span>再ログインすると元の画面に戻ります。</span></p>
 <button type="button" id="setup-relogin" class="button primary" aria-describedby="setup-relogin-help" hidden><span id="setup-relogin-email"></span> で<span class="relogin-action">再ログイン（1 クリック）</span></button>
 <button type="button" id="setup-existing" class="button primary" disabled aria-label="Google でログイン（設定済み・2台目以降の方）"><span>Google でログイン</span><span>（設定済み・2台目以降の方）</span></button>
-<p>会社情報を登録したアカウントで、すぐに業務を始められます。</p>
+<button type="button" id="start-demo" class="button secondary" disabled>ログインせずにデモを試す</button>
 </div>
 <nav id="setup-progress" aria-label="初期設定の進み具合">
 <ol>
@@ -36,36 +35,32 @@
 </nav>
 <div class="setup-body">
 <section data-step="1" class="rainbow-fields">
-<header><p class="step-caption">初めての方　ステップ 1 / 3</p>
-<h2 tabindex="-1">業務専用の Google アカウントを準備</h2></header>
+<header><p class="step-caption">初めての方</p>
+<h2 tabindex="-1">業務用 Google アカウントの準備</h2></header>
 <div id="setup-identity" hidden>
 <strong id="setup-account"></strong>
 <button type="button" class="subtle" id="setup-switch">別のアカウントを選び直す</button>
 </div>
-<p>契約データは事業所の Google Drive に、NCS とのメールは Gmail に保存されます。</p>
 <div class="setup-recommendation">
 <label for="setup-code">代理店番号（半角英数字）</label>
 <input id="setup-code" type="text" maxlength="30" autocapitalize="none" autocomplete="off" placeholder="例　A123">
-<div class="copy-line"><output id="recommended-account" for="setup-code">番号を入力するとおすすめのメールアドレスが表示されます</output><button type="button" class="copy" id="copy-account" disabled>コピー</button></div>
+<div class="copy-line"><output id="recommended-account" for="setup-code">推奨メールアドレス</output><button type="button" class="copy" id="copy-account" disabled>コピー</button></div>
 </div>
-<a class="setup-create" href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer">専用の Google アカウントを新しく作る ↗</a>
+<a class="setup-create" href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer">Google アカウントを作成 ↗</a>
 <details class="setup-details">
 <summary>アカウントの作り方と Google フォトの設定</summary>
 <ol class="guide-steps">
-<li>おすすめのアドレスをコピーし、上の「専用の Google アカウントを新しく作る」を開きます。</li>
-<li>名前・生年月日などを入力し、Gmail アドレスの作成で @ より前の部分（例：<code>ncs.rainbow.a764</code>）を使います。使えなければ代理店番号を残して調整します。</li>
-<li>会社で保管できるパスワードを設定します。<a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">セキュリティ</a>で復旧用の電話番号とメールを会社のものにします。</li>
-<li>スマホの Google フォトで右上の丸いアイコン（写真または名前の頭文字）→ フォトの設定 → バックアップをオフにします。<a href="https://photos.google.com/settings" target="_blank" rel="noopener noreferrer">Google フォトの設定</a></li>
+<li>「Google アカウントを作成」で推奨アドレスの @ より前（例 <code>ncs.rainbow.a764</code>）を入力。</li>
+<li><a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">セキュリティ</a>で会社の復旧用連絡先を登録。</li>
+<li>各端末の Google フォトで右上の丸いアイコン → <a href="https://photos.google.com/settings" target="_blank" rel="noopener noreferrer">フォトの設定</a> → バックアップをオフ。</li>
 </ol>
-<p>担当者が変わっても管理しやすい <a href="https://workspace.google.com/intl/ja/" target="_blank" rel="noopener noreferrer">Google Workspace</a> もおすすめです。</p>
-</details>
 <fieldset class="setup-checks">
-<legend>安全に使うための確認事項（無料アカウントの場合）</legend>
-<label class="check"><input type="checkbox">業務専用にして、個人のメールやデータと分ける</label>
+<legend>安全に使うための確認事項</legend>
+<label class="check"><input type="checkbox">個人用アカウントと分ける</label>
 <label class="check"><input type="checkbox">Google フォトの自動バックアップをオフにする</label>
-<label class="check"><input type="checkbox">再設定用の電話番号・メールは会社で管理する</label>
+<label class="check"><input type="checkbox">復旧用の電話番号・メールを会社で管理する</label>
 </fieldset>
-<p id="connect-help">業務用のアカウントを選び、Drive と Gmail へのアクセスを許可してください。接続確認でメールを送信することはありません。</p>
+</details>
 <button class="button primary" id="google-login" type="button" disabled>Google でログインしてはじめる</button>
 <div id="setup-feedback">
 <ul id="setup-tests" aria-label="接続確認の結果" hidden>
@@ -78,11 +73,8 @@
 </div>
 </section>
 <section data-step="2" class="rainbow-fields" hidden>
-<header><p class="step-caption">ステップ 2 / 3</p><h2 tabindex="-1">会社情報の登録または復元</h2></header>
-<div class="setup-recommendation">
-<p>アカウントの乗り換え・復旧なら、登録内容と契約をまとめて読み込めます。</p>
-<button type="button" class="button secondary" id="setup-restore">バックアップから復元して開始する</button>
-</div>
+<header><h2 tabindex="-1">会社情報の登録</h2></header>
+<button type="button" class="button secondary" id="setup-restore">バックアップから復元</button>
 <form id="setup-profile" class="rainbow-fields">
 <label><span>会社名<span class="required-badge" aria-hidden="true">必須</span></span><input name="companyName" autocomplete="organization" maxlength="80" required></label>
 <div class="setup-pair">
@@ -91,7 +83,7 @@
 </div>
 <div id="profile-advice" class="account-warning" hidden><strong>業務専用アカウントをおすすめします</strong><p></p></div>
 <details class="setup-details">
-<summary>満了案内状の差出人（任意・後から設定でも登録できます）</summary>
+<summary>満了案内状の差出人（任意）</summary>
 <div class="rainbow-fields">
 <label>差出人名（空欄なら会社名）<input name="senderCompany" maxlength="80"></label>
 <label>住所<textarea name="address" rows="2" maxlength="180"></textarea></label>
@@ -105,12 +97,11 @@
 </form>
 </section>
 <section data-step="3" class="rainbow-fields" hidden>
-<header><p class="step-caption">ステップ 3 / 3</p><h2 tabindex="-1">万が一に備えてバックアップ先を選択</h2></header>
-<p>業務用 Google アカウントが凍結されたり端末が故障したりしても、別の場所に控えがあれば復元できます。</p>
+<header><h2 tabindex="-1">バックアップ先の選択</h2></header>
 <ul class="setup-destinations">
-<li><button type="button" data-destination="dropbox" aria-haspopup="dialog"><strong>Dropbox（推奨）</strong>Google と別のサービスに保存できます。</button></li>
-<li><button type="button" data-destination="google" aria-haspopup="dialog"><strong>別の Google アカウント</strong>業務用とは別のアカウントの Drive に保存します。</button></li>
-<li><button type="button" data-destination="local" aria-haspopup="dialog"><strong>この端末</strong>ファイルをダウンロードし、安全な場所に保管します。</button></li>
+<li><button type="button" data-destination="dropbox" aria-haspopup="dialog"><strong>Dropbox（推奨）</strong></button></li>
+<li><button type="button" data-destination="google" aria-haspopup="dialog"><strong>別の Google アカウントの Drive</strong></button></li>
+<li><button type="button" data-destination="local" aria-haspopup="dialog"><strong>この端末にダウンロード</strong></button></li>
 </ul>
 <button class="button secondary" id="setup-backup" type="button" hidden>保存先を変更</button>
 <p id="setup-done" role="status" hidden></p>
@@ -122,9 +113,9 @@
 <a href="./terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>
 </footer>
 <details id="setup-admin" class="setup-details" hidden>
-<summary>システム担当者向け：Google 連携の接続先を切り替える</summary>
-<p>通常は標準の接続先（本番共通 / production）のままログインできます。システム担当者から個別の接続用 ID を指定された場合や、テスト環境に切り替える場合だけ変更してください。接続先を変えると、別の Drive データが表示されることがあります。</p>
+<summary>開発者メニュー</summary>
 <form id="setup-client" class="rainbow-fields">
+<h3>Google 連携の接続先切替</h3>
 <div id="client-fields">
 <label for="client-id">接続用 ID（Google クライアント ID）</label>
 <input type="text" id="client-id" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="256" aria-describedby="client-help">
@@ -150,8 +141,7 @@
 <dialog id="backup-dialog" class="rainbow-dialog" aria-labelledby="backup-title">
 <form method="dialog" class="rainbow-dialog-head"><h2 id="backup-title">バックアップを設定</h2><button class="button secondary">閉じる</button></form>
 <form id="backup-form" class="rainbow-fields rainbow-dialog-body">
-<p>業務用アカウントを使えなくなったときのために、別の場所へ保存します。設定後はアプリの利用中に 24 時間ごとに保存します。</p>
-<label>保存先<select id="backup-destination" name="destination">
+<label><span>保存先<span id="backup-interval">（利用中は24時間ごとに保存）</span></span><select id="backup-destination" name="destination">
 <option value="dropbox">Dropbox（推奨）</option>
 <option value="google">別の Google アカウント</option>
 <option value="local">この端末にダウンロード</option>
@@ -161,12 +151,12 @@
 <option value="standard">標準（契約・設定・未送信の下書き）</option>
 <option value="full">完全保全（NCS メール本文と添付も含む）</option>
 </select></label>
-<p id="full-hint" hidden>初回は NCS とやりとりしたメールをすべて取得します。以降は取得済みのメールを再利用します。件数によって時間がかかります。ZIP と展開後のデータは各 512 MB までです。</p>
+<p id="full-hint" hidden>初回は全件取得。ZIP・展開後ともに上限 512 MB。</p>
 <label class="check"><input id="backup-encrypted" type="checkbox" name="encrypted">パスフレーズで暗号化する</label>
 <div id="backup-secret" class="rainbow-fields" hidden>
 <label>パスフレーズ<input type="password" name="phrase" autocomplete="new-password"></label>
 <label>もう一度入力<input type="password" name="confirmPhrase" autocomplete="new-password"></label>
-<p>十分に長い合い言葉を会社で安全に管理してください。忘れると復元できません。ログアウト後は再入力が必要です。</p>
+<p>パスフレーズを忘れると復元できません。</p>
 </div>
 </form>
 <footer class="rainbow-dialog-actions">
@@ -196,16 +186,10 @@
 <form id="restore-confirm" class="rainbow-fields" hidden>
 <div class="backup-preview">
 <strong>ファイル破損なし・改ざん確認済み</strong>
-<p>作成元の身元は確認できません。会社で保管した信頼できるファイルを使用してください。</p>
+<p>作成元が確かなファイルのみ復元してください。</p>
 <h3 id="preview-company"></h3>
 <p id="preview-count"></p><p id="preview-time"></p><p id="preview-source"></p>
 </div>
-<label>復元後の検証（セーフ）モード<select name="guard" id="restore-guard">
-<option value="block">送信ブロック（推奨）</option>
-<option value="redirect">テスト宛先へ転送</option>
-<option value="live">OFF（NCS へ実送信）</option>
-</select></label>
-<label hidden>自社のテスト宛先<input type="email" name="recipient" id="restore-recipient" maxlength="254"></label>
 <p class="danger" id="restore-warning"></p>
 </form>
 </div>
@@ -232,8 +216,8 @@
 </ol>
 </details>
 </div>
-<p class="provider-notes" data-source="google" hidden>次のログインで、業務用とは別の Google アカウントを選んでください。バックアップ用の Drive に保存します。業務用のログインは変わりません。</p>
-<p class="provider-notes" data-source="local" hidden>「.ncs-backup.zip」ファイルを使います。ダウンロード後は保存を確認し、会社管理の安全な場所にもコピーしてください。</p>
+<p class="provider-notes" data-source="google" hidden>業務用とは別の Google アカウントを選択してください。</p>
+<p class="provider-notes" data-source="local" hidden>ファイル形式　.ncs-backup.zip</p>
 </template>
 <dialog id="quota-guide" class="rainbow-dialog" aria-labelledby="quota-title">
 <form method="dialog" class="rainbow-dialog-head"><h2 id="quota-title">Google の空き容量を増やす</h2><button class="button secondary">閉じる</button></form>
@@ -254,7 +238,13 @@
 </footer>
 </dialog>
 <div class="app-layout" id="application" hidden>
-<div id="guard-banner" role="alert" hidden></div>
+<div id="demo-bar" hidden>
+<strong>デモモード</strong>
+<button type="button" id="demo-samples" aria-controls="demo-pdf-tools">サンプルPDF</button>
+<button type="button" id="demo-reset">初期化</button>
+<button type="button" id="demo-exit">デモを終了</button>
+</div>
+<div id="guard-banner" role="alert" hidden><button type="button" id="guard-open" aria-controls="developer-menu"></button></div>
 <aside class="sidebar" id="lease-sidebar" data-sidebar-color="navy">
 <div class="brand">
 <span class="brand-mark" aria-hidden="true">
@@ -304,7 +294,6 @@
 <div class="intro">
 <div><div class="registry-heading"><h1 id="view-title" tabindex="-1">契約検索</h1><span class="contract-count" id="heading-contract-count" hidden></span></div><p id="source-name" role="status"></p></div>
 <div class="header-actions" id="contract-actions">
-<button type="button" class="button secondary" id="reset-sample" hidden>見本に戻す</button>
 <a class="button secondary" id="view-original" target="_blank" rel="noopener" hidden>元のPDFを表示</a>
 <input type="file" id="contract-file" accept=".pdf,application/pdf" aria-label="契約詳細PDF" hidden>
 </div>
@@ -486,10 +475,10 @@
 </dialog>
 </div>
 <section class="section company-settings" id="company-settings" aria-labelledby="company-settings-title" hidden>
-<h2 id="company-settings-title">設定</h2>
+<h2 id="company-settings-title">事業所とアカウント</h2>
 <div class="section-body company-settings-body">
 <p id="company-settings-status" role="status" hidden></p>
-<div class="account-actions"><button type="button" id="review-setup" class="button secondary">初期設定ガイドを開く・再設定</button></div>
+<div class="account-actions"><button type="button" id="review-setup" class="button secondary">初期設定ガイド</button></div>
 <section class="settings-summary" aria-labelledby="settings-company-title">
 <header class="settings-summary-header">
 <h3 id="settings-company-title">会社情報</h3>
@@ -551,17 +540,11 @@
 <p role="status" id="backup-feedback"></p>
 </section>
 <form class="settings-summary rainbow-fields" id="preferences">
-<h3>画像とメール送信</h3>
-<label>画像の既定画質<select id="default-preset"></select></label>
-<p>添付する画像は向きを整え、位置情報を除いた JPEG にします。送付画面でも画質を変更できます。</p>
-<label>検証（セーフ）モード<select name="guard" id="guard-mode">
-<option value="live">OFF（NCS へ実送信）</option>
-<option value="block">送信ブロック</option>
-<option value="redirect">テスト宛先へ転送</option>
-</select></label>
-<label hidden>自社のテスト宛先<input name="recipient" type="email" id="guard-recipient" maxlength="254" autocomplete="off"></label>
-<p>転送時は件名に［検証テスト］を付け、CC と元の返信先を外します。すべての端末に適用されます。</p>
-<div class="account-actions"><button class="button primary" id="preferences-save">画質と送信設定を保存</button></div>
+<h3><label for="default-preset">添付画像の画質</label></h3>
+<div class="account-actions">
+<select id="default-preset"></select>
+<button class="button primary" id="preferences-save">画質を保存</button>
+</div>
 <p role="status" id="preferences-result"></p>
 </form>
 <div class="account-actions">
@@ -576,7 +559,6 @@
 <section class="section" aria-labelledby="delivery-preview-title">
 <h2 id="delivery-preview-title">メール送信アニメーション</h2>
 <div class="section-body">
-<p>選んだ動きはすぐに保存され、同じ Drive を使う端末にも反映されます。</p>
 <div id="delivery-options" role="radiogroup" aria-labelledby="delivery-preview-title"></div>
 <template id="delivery-option">
 <label class="delivery-option">
@@ -584,11 +566,11 @@
 <svg aria-hidden="true" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path/>
 </svg>
-<span><strong></strong><small></small></span>
+<span><strong></strong></span>
 </label>
 </template>
 <div class="delivery-settings-actions">
-<button type="button" class="button secondary" id="delivery-open" aria-haspopup="dialog">選択中の動きをプレビュー</button>
+<button type="button" class="button secondary" id="delivery-open" aria-haspopup="dialog">プレビュー</button>
 <p id="delivery-result" role="status"></p>
 </div>
 </div>
@@ -617,11 +599,18 @@
 <section class="section import-settings" id="import-settings" aria-labelledby="import-title" hidden>
 <h2 id="import-title">契約PDFの新規登録</h2>
 <div class="section-body">
-<p>リース会社の「契約詳細」PDFをまとめて取り込み、内容を確認して登録できます。</p>
+<div id="demo-pdf-tools" hidden>
+<button type="button" id="demo-import" class="button primary">サンプルPDFで取込を試す<span aria-hidden="true">2件</span></button>
+<div>
+<select id="demo-pdf-choice" aria-label="保存するサンプル契約"></select>
+<button type="button" id="demo-download" class="button secondary">サンプルPDFを保存</button>
+</div>
+<p id="demo-pdf-result" role="status" hidden></p>
+</div>
 <button type="button" class="import-drop" id="import-drop">
 <span class="import-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span>
-<strong>契約詳細PDFをここにドロップ</strong>
-<small>複数のPDFをまとめてドロップできます。クリックして選択することもできます。</small>
+<strong>契約詳細PDFを選択・ドロップ</strong>
+<small>複数選択可</small>
 </button>
 <input type="file" id="import-files" accept=".pdf,application/pdf" multiple hidden>
 <div id="import-review" hidden>
@@ -636,17 +625,29 @@
 </div>
 </div>
 </section>
-<details id="setup-share" hidden>
-<summary>システム担当者向け：Google 連携の接続先を確認</summary>
-<p>現在の接続先：<strong id="setup-mode"></strong></p>
-<p>通常はこのままご利用いただけます。システム担当者の指示で接続先を切り替える場合のみ、ログアウトしてログイン画面の最下部から変更してください。</p>
+<details id="developer-menu" class="settings-summary" hidden>
+<summary>開発者メニュー</summary>
+<div class="rainbow-fields">
+<h3>Google 連携の接続先</h3>
+<strong id="setup-mode"></strong>
 <div id="setup-custom" hidden>
-<label for="setup-url">この個別設定の URL</label>
+<label for="setup-url">個別設定の URL</label>
 <div class="account-actions">
 <input type="text" id="setup-url" readonly>
 <button class="button secondary" type="button" id="setup-copy">URL をコピー</button>
 </div>
 <p id="setup-copy-result" role="status"></p>
+</div>
+<form id="guard-settings" class="rainbow-fields">
+<label>送信検証モード<select name="guard" id="guard-mode">
+<option value="live">OFF（通常送信）</option>
+<option value="block">送信ブロック</option>
+<option value="redirect">テスト宛先へ転送</option>
+</select></label>
+<label hidden>テスト宛先<input name="recipient" type="email" id="guard-recipient" maxlength="254" autocomplete="off"></label>
+<div class="account-actions"><button class="button primary" id="guard-save">送信モードを保存</button></div>
+<p role="status" id="guard-result"></p>
+</form>
 </div>
 </details>
 </main>
@@ -657,10 +658,7 @@
 <fieldset>
 <label>会社名<input name="companyName" maxlength="80" required autocomplete="organization"></label>
 <label>代理店コード<input name="agencyCode" maxlength="30" pattern="[A-Za-z0-9]+" required autocapitalize="off" spellcheck="false"></label>
-<label>担当者
-<textarea name="staff" rows="3" maxlength="929" aria-describedby="company-staff-hint"></textarea>
-<small id="company-staff-hint">1行に1名ずつ入力します。メール作成時に候補として表示します。</small>
-</label>
+<label>担当者（1行に1名）<textarea name="staff" rows="3" maxlength="929"></textarea></label>
 </fieldset>
 <p class="settings-edit-feedback" role="status" hidden></p>
 <div class="operations-actions">
