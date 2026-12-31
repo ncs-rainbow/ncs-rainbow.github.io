@@ -1,0 +1,1 @@
+var o=new URLSearchParams(location.search),a={type:"rainbow-dropbox",code:o.get("code"),state:o.get("state")};history.replaceState(null,"",location.pathname);if(/^[a-zA-Z0-9_-]{43}$/.test(a.state??"")){if(window.opener?.postMessage(a,location.origin),globalThis.BroadcastChannel){let e=new BroadcastChannel("rainbow-dropbox-"+a.state);e.postMessage(a),e.close()}window.close()}
