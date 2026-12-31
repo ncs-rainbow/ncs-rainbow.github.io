@@ -11,9 +11,9 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-046746d393587b02/app/style.css">
+<link rel="stylesheet" href="./assets-b413ae9c6b17c338/app/style.css">
 <script async src="https://accounts.google.com/gsi/client"></script>
-<script type="module" src="./assets-046746d393587b02/app/main.js"></script>
+<script type="module" src="./assets-b413ae9c6b17c338/app/main.js"></script>
 </head>
 <body>
 <main class="access" id="access" hidden>
@@ -76,33 +76,6 @@
 <p id="login-result" role="status" hidden></p>
 <button class="button secondary" type="button" id="setup-retry" hidden>もう一度試す</button>
 </div>
-<details id="setup-admin" class="setup-details">
-<summary>管理者向け詳細設定（通常は変更不要）</summary>
-<p>標準は NCS-Rainbow 本番共通（production）です。個別の接続設定を使っていた事業所や検証環境でのみ変更してください。設定を変えると、以前の Drive データが表示されない場合があります。</p>
-<form id="setup-client" class="rainbow-fields">
-<div id="client-fields">
-<label for="client-id">Google OAuth クライアント ID</label>
-<input type="text" id="client-id" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="256" aria-describedby="client-help">
-<small id="client-help"></small>
-</div>
-<div class="setup-actions">
-<button type="button" id="use-production" class="subtle">本番共通に戻す</button>
-<button type="submit" class="button secondary" id="admin-login">この設定でログイン</button>
-</div>
-</form>
-<details class="setup-details setup-import">
-<summary>QR コード・セットアップ URL を読み込む</summary>
-<label>QR コード画像<input type="file" id="setup-qr-file" accept="image/*"></label>
-<label>セットアップ URL<input type="url" id="setup-link" autocomplete="off"></label>
-<button class="button secondary" id="setup-import" type="button">URL から ID を読み込む</button>
-</details>
-<details id="wizard-share" class="setup-details" hidden>
-<summary>別の端末用に URL と QR コードを発行</summary>
-<img id="wizard-qr" alt="セットアップ用 QR コード">
-<div class="copy-line"><input id="wizard-url" readonly aria-label="配布用セットアップ URL"><button class="copy" type="button" id="wizard-copy">コピー</button></div>
-<a id="wizard-download" class="button secondary" download="ncs-rainbow-setup.svg">QR コード画像を保存</a>
-</details>
-</details>
 </section>
 <section data-step="2" class="rainbow-fields" hidden>
 <header><p class="step-caption">ステップ 2 / 3</p><h2 tabindex="-1">会社情報の登録または復元</h2></header>
@@ -148,6 +121,21 @@
 <a href="./privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
 <a href="./terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>
 </footer>
+<details id="setup-admin" class="setup-details" hidden>
+<summary>システム担当者向け：Google 連携の接続先を切り替える</summary>
+<p>通常は標準の接続先（本番共通 / production）のままログインできます。システム担当者から個別の接続用 ID を指定された場合や、テスト環境に切り替える場合だけ変更してください。接続先を変えると、別の Drive データが表示されることがあります。</p>
+<form id="setup-client" class="rainbow-fields">
+<div id="client-fields">
+<label for="client-id">接続用 ID（Google クライアント ID）</label>
+<input type="text" id="client-id" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="256" aria-describedby="client-help">
+<small id="client-help"></small>
+</div>
+<div class="setup-actions">
+<button type="button" id="use-production" class="subtle">本番共通（production）に戻す</button>
+<button type="submit" class="button secondary" id="admin-login">この接続先でログイン</button>
+</div>
+</form>
+</details>
 </div>
 </main>
 <noscript>ご利用には JavaScript を有効にしてください。</noscript>
@@ -582,32 +570,34 @@
 <button type="button" class="button secondary" id="clear-signout">キャッシュを消去してログアウト</button>
 </div>
 <p id="account-result" role="status" hidden></p>
-<details id="setup-share" class="settings-summary">
-<summary>管理者向け詳細設定（通常は変更不要）</summary>
-<p>現在の接続設定は <strong id="setup-mode"></strong> です。変更する場合はログアウトして、ログイン画面下部の詳細設定を開いてください。</p>
-<p>同じ個別設定を別の端末でも使う場合の URL と QR コードです。Google OAuth クライアント ID だけが含まれます。本番共通の場合は共有不要です。</p>
-<img id="setup-qr" width="196" height="196" alt="設定を読み込むための QR コード">
-<input type="text" id="setup-url" readonly aria-label="セットアップ URL">
-<div class="account-actions">
-<button class="button secondary" type="button" id="setup-copy">URL をコピー</button>
-<a class="button secondary" id="setup-qr-download" download="ncs-rainbow-setup.svg">QR コードを保存</a>
-<a class="button secondary" id="setup-export" download="ncs-rainbow-config.json">設定ファイルを保存</a>
-</div>
-</details>
 </div>
 </section>
 <div id="delivery-preview" hidden>
 <section class="section" aria-labelledby="delivery-preview-title">
 <h2 id="delivery-preview-title">メール送信アニメーション</h2>
 <div class="section-body">
-<p>実際にメールを送信せずに、送信時の動きを確認できます。</p>
-<button type="button" class="button secondary" aria-haspopup="dialog">再生する</button>
+<p>選んだ動きはすぐに保存され、同じ Drive を使う端末にも反映されます。</p>
+<div id="delivery-options" role="radiogroup" aria-labelledby="delivery-preview-title"></div>
+<template id="delivery-option">
+<label class="delivery-option">
+<input type="radio" name="mail_animation">
+<svg aria-hidden="true" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path/>
+</svg>
+<span><strong></strong><small></small></span>
+</label>
+</template>
+<div class="delivery-settings-actions">
+<button type="button" class="button secondary" id="delivery-open" aria-haspopup="dialog">選択中の動きをプレビュー</button>
+<p id="delivery-result" role="status"></p>
+</div>
 </div>
 </section>
 <div class="dispatch">
-<dialog class="small-dialog" aria-labelledby="delivery-preview-heading">
+<dialog class="small-dialog delivery-dialog" aria-labelledby="delivery-preview-heading">
 <div class="dialog-head">
 <h2 id="delivery-preview-heading">送信プレビュー</h2>
+<label class="delivery-picker"><span>スタイル</span><select id="delivery-style"></select></label>
 <form method="dialog"><button class="button secondary">閉じる</button></form>
 </div>
 <div class="delivery-patterns" role="group" aria-label="送信パターン">
@@ -617,8 +607,9 @@
 <button type="button" data-pattern="timeout" aria-pressed="false">タイムアウト</button>
 </div>
 <div class="dialog-actions">
-<small>実際の送信はありません</small>
-<button type="button" class="button primary">もう一度再生</button>
+<small role="status" id="delivery-preview-result">実際の送信はありません</small>
+<button type="button" class="button secondary" id="delivery-replay">もう一度再生</button>
+<button type="button" class="button primary" id="delivery-apply" disabled>設定中</button>
 </div>
 </dialog>
 </div>
@@ -645,6 +636,19 @@
 </div>
 </div>
 </section>
+<details id="setup-share" hidden>
+<summary>システム担当者向け：Google 連携の接続先を確認</summary>
+<p>現在の接続先：<strong id="setup-mode"></strong></p>
+<p>通常はこのままご利用いただけます。システム担当者の指示で接続先を切り替える場合のみ、ログアウトしてログイン画面の最下部から変更してください。</p>
+<div id="setup-custom" hidden>
+<label for="setup-url">この個別設定の URL</label>
+<div class="account-actions">
+<input type="text" id="setup-url" readonly>
+<button class="button secondary" type="button" id="setup-copy">URL をコピー</button>
+</div>
+<p id="setup-copy-result" role="status"></p>
+</div>
+</details>
 </main>
 </div>
 <dialog id="edit-company-dialog" class="operations-dialog settings-dialog" aria-labelledby="edit-company-title">
@@ -961,13 +965,25 @@
 </dialog>
 <dialog id="send-dialog" class="small-dialog send-dialog" aria-labelledby="send-title">
 <div class="dialog-head"><h2 id="send-title"></h2><form method="dialog"><button class="button secondary">閉じる</button></form></div>
-<div id="send-transmission" class="mail-transmission" role="status" aria-atomic="true" hidden>
+<div id="send-transmission" class="mail-transmission" data-style="classic" role="status" aria-atomic="true" hidden>
 <div class="mail-transmission-heading">
 <strong id="send-transmission-title"></strong>
 <span>自社 → NCS</span>
 </div>
 <div class="mail-transmission-stage" aria-hidden="true">
 <div class="mail-transmission-scene">
+<svg class="mission-track" viewBox="0 0 400 148" preserveAspectRatio="none" fill="none" stroke="currentColor">
+<path d="M20 74H328" stroke-dasharray="4 5"/>
+<path d="M18 47h36l13 13h24M18 101h36l13-13h24M244 70l4 4-4 4m9-8 4 4-4 4"/>
+<path d="M30 67v14m8-10v6m8-6v6m8-6v6M117 14h102m-102 120h102" opacity=".65"/>
+<path d="M166 10v8m0 112v8M83 70v8m-4-4h8" stroke-width="2"/>
+</svg>
+<svg class="plane-sky" viewBox="0 0 400 148" preserveAspectRatio="none">
+<path fill="white" opacity=".85" d="M12 55a11 11 0 0 1 11-11 17 17 0 0 1 33-3 13 13 0 0 1 17 14zm216 70a17 17 0 0 1 21-17 24 24 0 0 1 46-1 18 18 0 0 1 24 18z"/>
+<path d="M76 38h33m-15 8h34m39 65h26m-51 8h31M306 99h48" stroke="#8acbcf" stroke-width="2" stroke-linecap="round" opacity=".62"/>
+<path class="plane-trail" d="M64 111Q196 -20 328 49" fill="none" stroke="#168690" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
+</svg>
+<div class="pulse-track"><span>自社</span></div>
 <div class="mail-transmission-anchor">
 <span class="mail-transmission-destination">
 <span>NCS</span>
@@ -981,6 +997,24 @@
 </div>
 <div class="mail-transmission-paper"><span></span><span></span><span></span></div>
 <div class="mail-transmission-flap"></div>
+<div class="mission-module">
+<svg viewBox="0 0 64 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+<path d="M11 5h28l13 13v42H11z" fill="#123e39"/>
+<path d="M39 5v14h13M19 26h23m-23 8h18m-18 8h11"/>
+<path d="M40 45v-4a7 7 0 0 1 14 0v4" stroke="#a7f3d0" stroke-width="3"/>
+<rect x="35" y="44" width="24" height="19" rx="3" fill="#5eead4" stroke="none"/>
+<path d="M47 51v5" stroke="#092d29" stroke-linecap="round" stroke-width="3"/>
+</svg>
+<span class="mission-scan"></span><span class="mission-progress"></span>
+</div>
+<svg class="plane-craft" viewBox="0 0 88 62" fill="none" stroke-linejoin="round">
+<path d="M2 18 85 3 32 33Z" fill="#fff" stroke="#81c3dd" stroke-width="1.4"/>
+<path d="M32 33 85 3 30 56Z" fill="#338aad"/>
+<path d="M30 56 42 36 85 3Z" fill="#125779"/>
+<path d="M42 36 85 3 65 59Z" fill="#faffff" stroke="#51b9c6" stroke-width="1.4"/>
+<path d="M42 36 85 3 50 44Z" fill="#b0ebec"/>
+</svg>
+<span class="stamp-seal">送信済</span>
 </div>
 </div>
 </div>
