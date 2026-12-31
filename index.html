@@ -11,9 +11,9 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-d72ed3be967b2f6e/app/style.css">
+<link rel="stylesheet" href="./assets-b2c147973ab05d6c/app/style.css">
 <script async src="https://accounts.google.com/gsi/client"></script>
-<script type="module" src="./assets-d72ed3be967b2f6e/app/main.js"></script>
+<script type="module" src="./assets-b2c147973ab05d6c/app/main.js"></script>
 </head>
 <body>
 <main class="access" id="access">
@@ -23,26 +23,34 @@
 <div><p>NCS-Rainbow</p><h1>リース管理</h1></div>
 <button type="button" id="guide-exit" hidden>アプリに戻る</button>
 </header>
+<div id="setup-shortcut">
+<button type="button" id="setup-existing" class="button primary" disabled aria-label="Google でログイン（設定済み・2台目以降の方）"><span>Google でログイン</span><span>（設定済み・2台目以降の方）</span></button>
+<p>会社情報を登録したアカウントで、すぐに業務を始められます。</p>
+</div>
 <nav id="setup-progress" aria-label="初期設定の進み具合">
 <ol>
-<li><span>1</span>アカウント</li><li><span>2</span>接続設定</li>
-<li><span>3</span>接続テスト</li><li><span>4</span>会社情報</li><li><span>5</span>保存先</li>
+<li><span>1</span>アカウント</li><li><span>2</span>会社情報</li><li><span>3</span>バックアップ</li>
 </ol>
 </nav>
 <div class="setup-body">
 <section data-step="1" class="rainbow-fields">
-<header><p class="step-caption">ステップ 1 / 5</p>
+<header><p class="step-caption">初めての方　ステップ 1 / 3</p>
 <h2 tabindex="-1">業務専用の Google アカウントを準備</h2></header>
+<div id="setup-identity" hidden>
+<strong id="setup-account"></strong>
+<button type="button" class="subtle" id="setup-switch">別のアカウントを選び直す</button>
+</div>
 <p>契約データは事業所の Google Drive に、NCS とのメールは Gmail に保存されます。</p>
 <div class="setup-recommendation">
 <label for="setup-code">代理店番号（半角英数字）</label>
 <input id="setup-code" type="text" maxlength="30" autocapitalize="none" autocomplete="off" placeholder="例　A123">
 <div class="copy-line"><output id="recommended-account" for="setup-code">番号を入力するとおすすめのメールアドレスが表示されます</output><button type="button" class="copy" id="copy-account" disabled>コピー</button></div>
 </div>
+<a class="setup-create" href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer">専用の Google アカウントを新しく作る ↗</a>
 <details class="setup-details">
-<summary>専用 Google アカウントをまだ持っていない方</summary>
+<summary>アカウントの作り方と Google フォトの設定</summary>
 <ol class="guide-steps">
-<li>おすすめのアドレスをコピーして <a href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer">Google アカウントの作成</a> を開きます。</li>
+<li>おすすめのアドレスをコピーし、上の「専用の Google アカウントを新しく作る」を開きます。</li>
 <li>名前・生年月日などを入力し、Gmail アドレスの作成で @ より前の部分（例：<code>ncs.rainbow.a764</code>）を使います。使えなければ代理店番号を残して調整します。</li>
 <li>会社で保管できるパスワードを設定します。<a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">セキュリティ</a>で復旧用の電話番号とメールを会社のものにします。</li>
 <li>スマホの Google フォトで右上の丸いアイコン（写真または名前の頭文字）→ フォトの設定 → バックアップをオフにします。<a href="https://photos.google.com/settings" target="_blank" rel="noopener noreferrer">Google フォトの設定</a></li>
@@ -55,95 +63,47 @@
 <label class="check"><input type="checkbox">Google フォトの自動バックアップをオフにする</label>
 <label class="check"><input type="checkbox">再設定用の電話番号・メールは会社で管理する</label>
 </fieldset>
-<div class="setup-actions">
-<button type="button" id="setup-existing" class="subtle">設定済みの方はログイン</button>
-<button type="button" data-next="2" class="button primary">次へ　接続設定</button>
+<p id="connect-help">業務用のアカウントを選び、Drive と Gmail へのアクセスを許可してください。接続確認でメールを送信することはありません。</p>
+<button class="button primary" id="google-login" type="button" disabled>Google でログインしてはじめる</button>
+<div id="setup-feedback">
+<ul id="setup-tests" aria-label="接続確認の結果" hidden>
+<li id="test-drive">Google Drive の読み書き</li>
+<li id="test-gmail">Gmail の送受信</li>
+<li id="test-quota">Google の空き容量</li>
+</ul>
+<p id="login-result" role="status" hidden></p>
+<button class="button secondary" type="button" id="setup-retry" hidden>もう一度試す</button>
 </div>
-</section>
-<section data-step="2" class="rainbow-fields" hidden>
-<header><p class="step-caption">ステップ 2 / 5</p><h2 tabindex="-1">事業所の接続用 ID を用意</h2></header>
-<div class="setup-route setup-import">
-<h3>すでに別の端末で設定済みの方<span>（2台目以降の追加）</span></h3>
-<details class="setup-details">
-<summary>QR コード・セットアップ URL を使う</summary>
-<p>スマホのカメラで設定済み端末の QR コードを読み取って開くか、画像を選びます。会社で発行したものだけを使ってください。</p>
+<details id="setup-admin" class="setup-details">
+<summary>管理者向け詳細設定（通常は変更不要）</summary>
+<p>標準は NCS-Rainbow 本番共通（production）です。個別の接続設定を使っていた事業所や検証環境でのみ変更してください。設定を変えると、以前の Drive データが表示されない場合があります。</p>
+<form id="setup-client" class="rainbow-fields">
+<div id="client-fields">
+<label for="client-id">Google OAuth クライアント ID</label>
+<input type="text" id="client-id" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="256" aria-describedby="client-help">
+<small id="client-help"></small>
+</div>
+<div class="setup-actions">
+<button type="button" id="use-production" class="subtle">本番共通に戻す</button>
+<button type="submit" class="button secondary" id="admin-login">この設定でログイン</button>
+</div>
+</form>
+<details class="setup-details setup-import">
+<summary>QR コード・セットアップ URL を読み込む</summary>
 <label>QR コード画像<input type="file" id="setup-qr-file" accept="image/*"></label>
-<label>セットアップ URL<input type="url" id="setup-link" autocomplete="off" placeholder="https://ncs-rainbow.github.io/#setup-cid=…"></label>
+<label>セットアップ URL<input type="url" id="setup-link" autocomplete="off"></label>
 <button class="button secondary" id="setup-import" type="button">URL から ID を読み込む</button>
 </details>
-</div>
-<div class="setup-route setup-manual">
-<h3>初めての方<span>（Google Cloud で接続用 ID を作る）</span></h3>
-<p>事業所ごとに一度だけ作成します。各項目を開き、済んだところにチェックを付けましょう。</p>
-<details class="setup-details">
-<summary>1　プロジェクトを作る</summary>
-<p><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Google Cloud の新規プロジェクト</a>を開き、会社管理のアカウントで「NCS-Rainbow」などの名前を付けて作成します。画面上部で作ったプロジェクトを選びます。</p>
-<label class="check"><input type="checkbox">プロジェクトを選択しました</label>
-</details>
-<details class="setup-details">
-<summary>2　Drive と Gmail を使えるようにする</summary>
-<p><a href="https://console.cloud.google.com/apis/library" target="_blank" rel="noopener noreferrer">API ライブラリ</a>で次の2つを順に検索し、それぞれ「有効にする」を押します。</p>
-<div class="copy-line"><code>Google Drive API</code><button type="button" class="copy" data-copy="Google Drive API">コピー</button></div>
-<div class="copy-line"><code>Gmail API</code><button type="button" class="copy" data-copy="Gmail API">コピー</button></div>
-<label class="check"><input type="checkbox">両方を有効にしました</label>
-</details>
-<details class="setup-details">
-<summary>3　同意画面とテストユーザーを登録</summary>
-<p><a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener noreferrer">Google Auth Platform</a> で「開始」を押し、アプリ名と連絡先を登録します。対象を「外部」にします。</p>
-<p>「対象」の公開ステータスをテスト中にし、「テストユーザー」に業務用アドレスを追加して保存します。別の Google アカウントでバックアップする場合はそのアドレスも追加します。</p>
-<label class="check"><input type="checkbox">利用するアドレスを登録しました</label>
-</details>
-<details class="setup-details">
-<summary>4　ウェブ用のクライアント ID を発行</summary>
-<p><a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">クライアント</a> →「クライアントを作成」→「ウェブ アプリケーション」を選びます。</p>
-<p>「承認済みの JavaScript 生成元」に次の値を貼り付けます。末尾に / は付けません。</p>
-<div class="copy-line"><code id="login-origin">https://ncs-rainbow.github.io</code><button type="button" class="copy" data-copy="https://ncs-rainbow.github.io">コピー</button></div>
-<p>「作成」を押してクライアント ID だけをコピーします。秘密鍵や Google のパスワードは入力しません。</p>
-<label class="check"><input type="checkbox">ウェブ用の ID を発行しました</label>
-</details>
-</div>
-<form id="setup-client" class="rainbow-fields">
-<div id="guide-client-slot"></div>
 <details id="wizard-share" class="setup-details" hidden>
 <summary>別の端末用に URL と QR コードを発行</summary>
-<p>ローカルで作成します。ログイン情報や契約データは含まれません。事業所内だけで共有してください。</p>
 <img id="wizard-qr" alt="セットアップ用 QR コード">
 <div class="copy-line"><input id="wizard-url" readonly aria-label="配布用セットアップ URL"><button class="copy" type="button" id="wizard-copy">コピー</button></div>
 <a id="wizard-download" class="button secondary" download="ncs-rainbow-setup.svg">QR コード画像を保存</a>
 </details>
-<div class="setup-actions"><button type="button" class="button secondary" data-next="1">戻る</button><button class="button primary">次へ　接続テスト</button></div>
-</form>
+</details>
 </section>
-<section data-step="3" class="rainbow-fields" hidden>
-<header><p class="step-caption">ステップ 3 / 5</p><h2 tabindex="-1" id="connect-title">Google に接続して動作を確認</h2></header>
-<p id="connect-help">業務用の Google アカウントを選び、Drive と Gmail へのアクセスを許可します。テストでメールは送信しません。</p>
-<form id="login" class="rainbow-fields">
-<div id="quick-slot">
-<div id="client-fields">
-<label for="client-id">事業所の接続用 ID（クライアント ID）</label>
-<input type="text" id="client-id" spellcheck="false" autocomplete="off" required autocapitalize="off" maxlength="256" placeholder="… .apps.googleusercontent.com" aria-describedby="client-help">
-<small id="client-help">事業所で発行した ID をこの端末に保存します。</small>
-</div>
-</div>
-<button class="button primary" id="google-login" type="submit" disabled>Google でログインして接続テスト</button>
-</form>
-<ul id="setup-tests" aria-label="接続確認の結果">
-<li id="test-drive">Drive 専用フォルダの読み書き</li>
-<li id="test-gmail">Gmail の送信・受信権限</li>
-<li id="test-quota">Google の空き容量</li>
-</ul>
-<p id="login-result" role="status" hidden></p>
-<p id="setup-account" hidden></p>
-<button type="button" class="subtle" id="setup-switch" hidden>別のアカウントを選び直す</button>
-<div id="setup-advice" class="account-warning" hidden><strong>業務専用アカウントをおすすめします</strong><p></p></div>
-<div id="test-actions" class="setup-actions">
-<button type="button" class="button secondary" data-next="2">戻る</button>
-<button type="button" class="button primary" id="setup-to-profile" disabled>次へ　会社情報</button>
-</div>
-<button type="button" class="subtle" id="setup-new">初めての方・接続設定を見直す方</button>
-</section>
-<section data-step="4" class="rainbow-fields" hidden>
-<header><p class="step-caption">ステップ 4 / 5</p><h2 tabindex="-1">事業所の情報を登録</h2></header>
+<section data-step="2" class="rainbow-fields" hidden>
+<header><p class="step-caption">ステップ 2 / 3</p><h2 tabindex="-1">会社情報の登録または復元</h2></header>
 <div class="setup-recommendation">
 <p>アカウントの乗り換え・復旧なら、登録内容と契約をまとめて読み込めます。</p>
 <button type="button" class="button secondary" id="setup-restore">バックアップから復元して開始する</button>
@@ -166,20 +126,20 @@
 <label>メールアドレス<input name="email" type="email" maxlength="254"></label></div>
 </div>
 </details>
-<div class="setup-actions"><button type="button" class="button secondary" data-next="3">戻る</button><button type="submit" class="button primary">登録して次へ</button></div>
+<div class="setup-actions"><button type="button" class="button secondary" data-next="1">戻る</button><button type="submit" class="button primary">登録して次へ</button></div>
 </form>
 </section>
-<section data-step="5" class="rainbow-fields" hidden>
-<header><p class="step-caption">ステップ 5 / 5</p><h2 tabindex="-1">万が一に備えて保存先を設定</h2></header>
+<section data-step="3" class="rainbow-fields" hidden>
+<header><p class="step-caption">ステップ 3 / 3</p><h2 tabindex="-1">万が一に備えてバックアップ先を選択</h2></header>
 <p>業務用 Google アカウントが凍結されたり端末が故障したりしても、別の場所に控えがあれば復元できます。</p>
 <ul class="setup-destinations">
 <li><button type="button" data-destination="dropbox" aria-haspopup="dialog"><strong>Dropbox（推奨）</strong>Google と別のサービスに保存できます。</button></li>
-<li><button type="button" data-destination="google" aria-haspopup="dialog"><strong>別の Google アカウント</strong>テストユーザーに追加したアカウントを使います。</button></li>
+<li><button type="button" data-destination="google" aria-haspopup="dialog"><strong>別の Google アカウント</strong>業務用とは別のアカウントの Drive に保存します。</button></li>
 <li><button type="button" data-destination="local" aria-haspopup="dialog"><strong>この端末</strong>ファイルをダウンロードし、安全な場所に保管します。</button></li>
 </ul>
-<button class="button primary" id="setup-backup" type="button">保存先を設定してバックアップ</button>
+<button class="button secondary" id="setup-backup" type="button" hidden>保存先を変更</button>
 <p id="setup-done" role="status" hidden></p>
-<div class="setup-actions"><button type="button" class="button secondary" data-next="4">戻る</button><button type="button" id="setup-finish" class="subtle">後で設定して利用を開始</button></div>
+<div class="setup-actions"><button type="button" class="button secondary" data-next="2">戻る</button><button type="button" id="setup-finish" class="button secondary">後で設定して利用を開始</button></div>
 </section>
 <noscript>ご利用には JavaScript を有効にしてください。</noscript>
 </div>
@@ -278,7 +238,7 @@
 </ol>
 </details>
 </div>
-<p class="provider-notes" data-source="google" hidden>業務用と同じ Google Cloud プロジェクトのテストユーザーに、別のアカウントを追加します。次のログインでそのアカウントを選択してください。バックアップ用 Drive のみ使用し、業務用のログインは変わりません。</p>
+<p class="provider-notes" data-source="google" hidden>次のログインで、業務用とは別の Google アカウントを選んでください。バックアップ用の Drive に保存します。業務用のログインは変わりません。</p>
 <p class="provider-notes" data-source="local" hidden>「.ncs-backup.zip」ファイルを使います。ダウンロード後は保存を確認し、会社管理の安全な場所にもコピーしてください。</p>
 </template>
 <dialog id="quota-guide" class="rainbow-dialog" aria-labelledby="quota-title">
@@ -320,6 +280,7 @@
 <button type="button" id="new-lease-menu" aria-label="新規契約進捗管理"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM14 4v5h5m-7 3v5m-2.5-2.5h5"/></svg><span class="new-lease-menu-label"><span>新規契約</span><span>進捗管理</span></span></button>
 <button type="button" class="reply-alert-count" id="new-lease-reply-alert" hidden></button>
 </div>
+<button type="button" id="mail-history-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>メール履歴</span></button>
 <button type="button" id="settings-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14M8 4v4m8 2v4m-6 2v4"/></svg><span>設定</span></button>
 </nav>
 <p id="sync-state" role="status">同期確認中…</p>
@@ -391,7 +352,8 @@
 <button type="button" class="c-more" id="registry-more" aria-label="契約区分・期間で絞り込み" aria-controls="contract-type-field c-period" aria-expanded="false">絞り込み<span id="filter-count" hidden></span></button>
 <label class="contract-type-field" id="contract-type-field">契約区分
 <select id="contract-type-filter">
-<option value="">すべて</option>
+<option value="" disabled hidden selected>選択してください</option>
+<option value="all">すべて</option>
 <option value="0">初回契約</option>
 <option value="1">再リース1回目</option>
 <option value="2">再リース2回目</option>
@@ -615,8 +577,9 @@
 </div>
 <p id="account-result" role="status" hidden></p>
 <details id="setup-share" class="settings-summary">
-<summary>別の端末でセットアップ</summary>
-<p>この URL と QR コードにはクライアント ID だけが含まれます。事業所内の端末で開き、同じ Google アカウントでログインしてください。</p>
+<summary>管理者向け詳細設定（通常は変更不要）</summary>
+<p>現在の接続設定は <strong id="setup-mode"></strong> です。変更する場合はログアウトして、ログイン画面下部の詳細設定を開いてください。</p>
+<p>同じ個別設定を別の端末でも使う場合の URL と QR コードです。Google OAuth クライアント ID だけが含まれます。本番共通の場合は共有不要です。</p>
 <img id="setup-qr" width="196" height="196" alt="設定を読み込むための QR コード">
 <input type="text" id="setup-url" readonly aria-label="セットアップ URL">
 <div class="account-actions">
@@ -627,6 +590,33 @@
 </details>
 </div>
 </section>
+<div id="delivery-preview" hidden>
+<section class="section" aria-labelledby="delivery-preview-title">
+<h2 id="delivery-preview-title">メール送信アニメーション</h2>
+<div class="section-body">
+<p>実際にメールを送信せずに、送信時の動きを確認できます。</p>
+<button type="button" class="button secondary" aria-haspopup="dialog">再生する</button>
+</div>
+</section>
+<div class="dispatch">
+<dialog class="small-dialog" aria-labelledby="delivery-preview-heading">
+<div class="dialog-head">
+<h2 id="delivery-preview-heading">送信プレビュー</h2>
+<form method="dialog"><button class="button secondary">閉じる</button></form>
+</div>
+<div class="delivery-patterns" role="group" aria-label="送信パターン">
+<button type="button" data-pattern="normal" aria-pressed="true">通常送信</button>
+<button type="button" data-pattern="slow" aria-pressed="false">応答待ち</button>
+<button type="button" data-pattern="error" aria-pressed="false">送信エラー</button>
+<button type="button" data-pattern="timeout" aria-pressed="false">タイムアウト</button>
+</div>
+<div class="dialog-actions">
+<small>実際の送信はありません</small>
+<button type="button" class="button primary">もう一度再生</button>
+</div>
+</dialog>
+</div>
+</div>
 <section class="section import-settings" id="import-settings" aria-labelledby="import-title" hidden>
 <h2 id="import-title">契約PDFの新規登録</h2>
 <div class="section-body">
@@ -802,10 +792,6 @@
 <noscript><p class="wrap">契約詳細を表示するにはJavaScriptを有効にしてください。</p></noscript>
 <template id="dispatch-template">
 <div class="dispatch">
-<nav class="dispatch-switch" aria-label="書類送付の画面">
-<button type="button" id="compose-tab" aria-current="page">書類作成</button>
-<button type="button" id="mail-tab">メール履歴</button>
-</nav>
 <article id="compose-view">
 <div class="dispatch-layout">
 <div class="column">
@@ -899,9 +885,7 @@
 </div>
 </article>
 <article id="mail-view" class="dispatch-mail-view" hidden>
-<div class="page-heading"><h2>NCSとのメール履歴</h2>
 <button type="button" id="mail-refresh" class="button secondary">更新</button>
-</div>
 <section class="card gmail-connection" id="gmail-connection" aria-label="Google アカウント" hidden>
 <div>
 <h3>Google アカウント</h3>
@@ -971,22 +955,30 @@
 </dialog>
 <dialog id="send-dialog" class="small-dialog send-dialog" aria-labelledby="send-title">
 <div class="dialog-head"><h2 id="send-title"></h2><form method="dialog"><button class="button secondary">閉じる</button></form></div>
-<div id="send-transmission" class="mail-transmission" hidden>
+<div id="send-transmission" class="mail-transmission" role="status" aria-atomic="true" hidden>
+<div class="mail-transmission-heading">
+<strong id="send-transmission-title"></strong>
+<span>自社 → NCS</span>
+</div>
 <div class="mail-transmission-stage" aria-hidden="true">
-<div class="mail-transmission-track"></div>
-<span class="mail-transmission-node mail-transmission-origin"></span>
-<span class="mail-transmission-node mail-transmission-destination"></span>
+<div class="mail-transmission-scene">
+<div class="mail-transmission-anchor">
+<span class="mail-transmission-destination">
+<span>NCS</span>
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M5 13l4.5 4.5L19 7" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</span>
+<span class="mail-transmission-ring"></span>
+</div>
 <div class="mail-transmission-packet">
-<div class="mail-transmission-paper"></div>
-<div class="mail-transmission-front"></div>
+<div class="mail-transmission-face">
+<svg viewBox="0 0 96 64" width="100%" height="100%" fill="none"><path d="M0 64L36 32M96 64L60 32" stroke="rgba(255,255,255,.35)" stroke-width="1.8"/></svg>
+</div>
+<div class="mail-transmission-paper"><span></span><span></span><span></span></div>
 <div class="mail-transmission-flap"></div>
 </div>
-<div class="mail-transmission-endpoints"><span data-lease-company-name>代理店</span><span>NCS</span></div>
 </div>
-<div class="mail-transmission-message" role="status" aria-atomic="true">
-<strong id="send-transmission-title"></strong>
-<p id="send-transmission-detail"></p>
 </div>
+<p id="send-transmission-detail" class="mail-transmission-message"></p>
 </div>
 <div id="send-body" class="dialog-body"></div>
 <div id="send-buttons" class="dialog-actions"></div>
