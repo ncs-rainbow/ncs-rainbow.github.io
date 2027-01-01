@@ -12,10 +12,16 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-8bf92e8daedeba16/app/style.css">
-<script type="module" src="./assets-8bf92e8daedeba16/app/main.js"></script>
+<link rel="stylesheet" href="./assets-586fc694180f2e5d/app/style.css">
+<script type="module" src="./assets-586fc694180f2e5d/app/main.js"></script>
 </head>
 <body>
+<main id="frame-blocked" class="access" hidden>
+<div class="access-panel access-form">
+<p>別のサイト内では開けません。新しいタブで開いてください。</p>
+<a href="https://ncs-rainbow.github.io/" target="_top" rel="noopener noreferrer">NCS-Rainbow を開く</a>
+</div>
+</main>
 <main class="access" id="access" hidden>
 <div class="access-panel" id="guide">
 <header class="access-brand">
@@ -83,6 +89,10 @@
 <label><span>担当者名<span class="required-badge" aria-hidden="true">必須</span>（複数人は改行）</span><textarea rows="2" name="staff" required></textarea></label>
 </div>
 <div id="profile-advice" class="account-warning" hidden><strong>業務専用アカウントをおすすめします</strong><p></p></div>
+<section class="ncs-section" aria-labelledby="setup-ncs-title">
+<h3 id="setup-ncs-title">NCS 送付先 <small>任意</small></h3>
+<div id="setup-ncs-contacts" class="ncs-editor"></div>
+</section>
 <details class="setup-details">
 <summary>満了案内状の差出人（任意）</summary>
 <div class="rainbow-fields">
@@ -485,6 +495,16 @@
 <div><dt>担当者</dt><dd id="current-company-staff">確認中…</dd></div>
 </dl>
 </section>
+<section class="settings-summary" id="company-ncs-contacts" aria-labelledby="settings-ncs-contacts-title">
+<header class="settings-summary-header">
+<h3 id="settings-ncs-contacts-title">NCS 送付先</h3>
+<button type="button" class="button secondary" id="edit-ncs-contacts" aria-label="NCS 送付先を変更" aria-haspopup="dialog" disabled>変更</button>
+</header>
+<dl class="settings-values">
+<div><dt>宛先（To）</dt><dd id="current-ncs-to">未登録</dd></div>
+<div><dt>CC</dt><dd id="current-ncs-cc">未登録</dd></div>
+</dl>
+</section>
 <section class="settings-summary" id="company-notice-sender" aria-labelledby="settings-notice-sender-title">
 <header class="settings-summary-header">
 <h3 id="settings-notice-sender-title">満了案内状の差出人</h3>
@@ -629,9 +649,7 @@
 <label>送信検証モード<select name="guard" id="guard-mode">
 <option value="live">OFF（通常送信）</option>
 <option value="block">送信ブロック</option>
-<option value="redirect">テスト宛先へ転送</option>
 </select></label>
-<label hidden>テスト宛先<input name="recipient" type="email" id="guard-recipient" maxlength="254" autocomplete="off"></label>
 <div class="account-actions"><button class="button primary" id="guard-save">送信モードを保存</button></div>
 <p role="status" id="guard-result"></p>
 </form>
@@ -647,6 +665,24 @@
 <label>代理店コード<input name="agencyCode" maxlength="30" pattern="[A-Za-z0-9]+" required autocapitalize="off" spellcheck="false"></label>
 <label>担当者（1行に1名）<textarea name="staff" rows="3" maxlength="929"></textarea></label>
 </fieldset>
+<p class="settings-edit-feedback" role="status" hidden></p>
+<div class="operations-actions">
+<button type="button" class="button secondary" data-settings-cancel>キャンセル</button>
+<button type="submit" class="button primary">保存</button>
+</div>
+</form>
+</dialog>
+<template id="ncs-contact-row">
+<div class="ncs-row">
+<label><span>担当者名</span><input type="text" maxlength="60" autocomplete="off" placeholder="例　山田 太郎"></label>
+<label>メールアドレス<input type="email" maxlength="254" required autocomplete="off" spellcheck="false" autocapitalize="none"></label>
+<button type="button" class="button secondary">削除</button>
+</div>
+</template>
+<dialog id="edit-ncs-contacts-dialog" class="operations-dialog settings-dialog" aria-labelledby="edit-ncs-contacts-title">
+<h2 id="edit-ncs-contacts-title">NCS 送付先を変更</h2>
+<form id="edit-ncs-contacts-form" class="operations-form rainbow-fields">
+<fieldset><div id="edit-ncs-fields" class="ncs-editor"></div></fieldset>
 <p class="settings-edit-feedback" role="status" hidden></p>
 <div class="operations-actions">
 <button type="button" class="button secondary" data-settings-cancel>キャンセル</button>
@@ -848,8 +884,12 @@
 <h2 id="recipient-title">送付先</h2>
 <p class="recipient-company">日本カーソリューションズ株式会社</p>
 <p class="muted">パートナー推進部</p>
-<label for="recipient-select">宛名・メール宛先</label><select id="recipient-select"></select>
-<dl><div><dt>メール</dt><dd id="recipient-email"></dd></div></dl>
+<label for="recipient-select">宛先（To）</label><select id="recipient-select"></select>
+<dl>
+<div><dt>メール</dt><dd id="recipient-email"></dd></div>
+<div><dt>CC</dt><dd id="recipient-cc"></dd></div>
+</dl>
+<div id="recipient-missing" class="ncs-missing" hidden></div>
 <details class="recipient-details">
 <summary>住所・電話番号</summary>
 <dl>
