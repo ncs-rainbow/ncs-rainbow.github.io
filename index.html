@@ -12,8 +12,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-729525c22fa3018e/app/style.css">
-<script type="module" src="./assets-729525c22fa3018e/app/main.js"></script>
+<link rel="stylesheet" href="./assets-6922368222f4d7d0/app/style.css">
+<script type="module" src="./assets-6922368222f4d7d0/app/main.js"></script>
 </head>
 <body>
 <main id="frame-blocked" class="access" hidden>
@@ -159,11 +159,6 @@
 <option value="local">この端末にダウンロード</option>
 </select></label>
 <div data-provider-fields></div>
-<label>内容<select id="backup-mode" name="mode">
-<option value="standard">標準（契約・設定・未送信の下書き）</option>
-<option value="full">完全保全（NCS メール本文と添付も含む）</option>
-</select></label>
-<p id="full-hint" hidden>初回は全件取得。ZIP・展開後ともに上限 512 MB。</p>
 <label class="check"><input id="backup-encrypted" type="checkbox" name="encrypted">パスフレーズで暗号化する</label>
 <div id="backup-secret" class="rainbow-fields" hidden>
 <label>パスフレーズ<input type="password" name="phrase" autocomplete="new-password"></label>
@@ -173,6 +168,7 @@
 </form>
 <footer class="rainbow-dialog-actions">
 <p id="backup-result" role="status"></p>
+<progress id="backup-dialog-progress" class="backup-progress" max="1" hidden aria-label="バックアップの進行状況"></progress>
 <button id="backup-create" type="submit" form="backup-form" class="button primary">この設定で今すぐ保存</button>
 <button type="button" id="backup-stop" class="button secondary" hidden>Dropbox の認証を中止</button>
 </footer>
@@ -212,22 +208,7 @@
 </footer>
 </dialog>
 <template id="provider-fields">
-<div class="rainbow-fields provider-notes" data-source="dropbox">
-<label>Dropbox App Key<input name="appKey" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128"></label>
-<details>
-<summary>App Key を取得する手順</summary>
-<ol class="guide-steps">
-<li><a href="https://www.dropbox.com/developers/apps/create" target="_blank" rel="noopener noreferrer">Dropbox のアプリ作成画面</a>を開きます。Scoped access と App folder を選びます。全ファイルへのアクセスは不要です。</li>
-<li>アプリ名を NCS-Rainbow（使用済みなら末尾に代理店番号を追加）にします。保存先は Dropbox の Apps 内にある同名のフォルダです。</li>
-<li>画面上部の「Permissions」タブを開き、files.metadata.read、files.content.read、files.content.write にチェックを入れ、画面下の「Submit」で保存します。</li>
-<li>画面上部の「Settings」タブを開き、「Redirect URIs」に次の URL を貼り付け、「Add」を押します。
-<div class="callback-line"><code data-callback></code><button type="button" class="button secondary" data-copy-callback>コピー</button></div>
-<p role="status" data-copy-result></p>
-</li>
-<li>同じ画面の App Key を上に貼り付けます。秘密鍵の入力は不要です。</li>
-</ol>
-</details>
-</div>
+<p class="provider-notes" data-source="dropbox">Dropbox のアプリ専用フォルダを使用します。</p>
 <p class="provider-notes" data-source="google" hidden>業務用とは別の Google アカウントを選択してください。</p>
 <p class="provider-notes" data-source="local" hidden>ファイル形式　.ncs-backup.zip</p>
 </template>
@@ -275,7 +256,7 @@
 </nav>
 <p id="sync-state" role="status">同期確認中…</p>
 <div class="quota-bar" id="nav-quota"><span>容量を確認中…</span><progress max="1" aria-label="Google 容量の使用率"></progress></div>
-<button type="button" id="last-backup" class="backup-stamp" title="保存先と内容を設定"></button>
+<button type="button" id="last-backup" class="backup-stamp" title="保存先を設定"></button>
 </aside>
 <main class="wrap workspace" id="main" data-page="contracts">
 <div id="backup-banner" class="service-banner" role="status" hidden>
@@ -484,7 +465,7 @@
 <h2 id="company-settings-title">事業所とアカウント</h2>
 <div class="section-body company-settings-body">
 <p id="company-settings-status" role="status" hidden></p>
-<div class="account-actions"><button type="button" id="review-setup" class="button secondary">初期設定ガイド</button></div>
+<div class="account-actions"><button type="button" id="review-setup" class="button secondary">かんたん設定</button></div>
 <section class="settings-summary" aria-labelledby="settings-company-title">
 <header class="settings-summary-header">
 <h3 id="settings-company-title">会社情報</h3>
@@ -550,10 +531,11 @@
 <p id="backup-state"></p>
 <div class="account-actions">
 <button type="button" class="button primary" id="backup-now">今すぐバックアップ</button>
-<button type="button" class="button secondary" id="backup-settings">保存先と内容を設定</button>
+<button type="button" class="button secondary" id="backup-settings">保存先を設定</button>
 <button type="button" class="button secondary" id="restore-open">バックアップから復元</button>
 </div>
 <p role="status" id="backup-feedback"></p>
+<progress id="backup-progress" class="backup-progress" max="1" hidden aria-label="バックアップの進行状況"></progress>
 </section>
 <form class="settings-summary rainbow-fields" id="preferences">
 <h3><label for="default-preset">添付画像の画質</label></h3>
