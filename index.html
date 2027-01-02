@@ -12,8 +12,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-4cdfda30397d809a/app/style.css">
-<script type="module" src="./assets-4cdfda30397d809a/app/main.js"></script>
+<link rel="stylesheet" href="./assets-4090caf3639362c1/app/style.css">
+<script type="module" src="./assets-4090caf3639362c1/app/main.js"></script>
 </head>
 <body>
 <main id="frame-blocked" class="access" hidden>
@@ -267,6 +267,9 @@
 <button type="button" id="mail-history-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>メール履歴</span></button>
 <button type="button" id="settings-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14M8 4v4m8 2v4m-6 2v4"/></svg><span>設定</span></button>
 </nav>
+<button type="button" class="button" id="nav-reload" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>リロード</span>
+</button>
 <p id="sync-state" role="status">同期確認中…</p>
 <div class="quota-bar" id="nav-quota"><span>容量を確認中…</span><progress max="1" aria-label="Google 容量の使用率"></progress></div>
 <button type="button" id="last-backup" class="backup-stamp" title="保存先を設定"></button>
@@ -303,7 +306,7 @@
 <a class="button secondary" id="view-original" target="_blank" rel="noopener" hidden>元のPDFを表示</a>
 <input type="file" id="contract-file" accept=".pdf,application/pdf" aria-label="契約詳細PDF" hidden>
 </div>
-<button type="button" class="button secondary" id="ncs-single" hidden>NCS を開く</button>
+<button type="button" class="button secondary" id="ncs-single" hidden>NCS WITH にアクセス</button>
 <button type="button" class="button secondary" id="contract-back" hidden>契約詳細に戻る</button>
 <button type="button" class="button secondary" id="monthly-notice-browse" hidden>満了案内の一括印刷</button>
 <p class="registry-result" id="registry-result" role="status"></p>
@@ -311,6 +314,9 @@
 <button type="button" id="registry-active" aria-pressed="true">契約中</button>
 <button type="button" id="registry-closed" aria-pressed="false">契約終了</button>
 </nav>
+<button type="button" class="button secondary" id="settings-reload" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>リロード</span>
+</button>
 </div>
 <div class="notice-toolbar" id="notice-toolbar" hidden>
 <div class="notice-toolbar-row">
@@ -615,9 +621,14 @@
 <section class="section import-settings" id="import-settings" aria-labelledby="import-title" hidden>
 <h2 id="import-title">契約PDFの取込・更新</h2>
 <div class="section-body">
+<div id="ncs-extension" hidden>
+<strong>NCS WITH</strong>
+<span id="ncs-extension-status"></span>
+<a id="ncs-extension-store" target="_blank" rel="noopener noreferrer" hidden>Chrome ウェブストアからインストール</a>
+</div>
 <div id="ncs-sync" hidden>
 <div class="ncs-identity">
-<strong>NCS レインボークラブ</strong>
+<strong>NCS WITH</strong>
 <span id="ncs-status" role="status"></span>
 <span id="ncs-agency" hidden></span>
 </div>
@@ -630,7 +641,7 @@
 <option value="30">30件</option>
 </select>
 </label>
-<button type="button" class="button primary" id="ncs-open" hidden>NCSを開く</button>
+<button type="button" class="button primary" id="ncs-open" hidden>NCS WITH にアクセス</button>
 <button type="button" class="button primary" id="ncs-diff" hidden>NCSから差分確認</button>
 <button type="button" class="button secondary" id="ncs-full" hidden>全件再確認</button>
 <button type="button" class="button secondary" id="ncs-retry" hidden></button>

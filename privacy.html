@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>プライバシーポリシー | NCS-Rainbow</title>
-<link rel="stylesheet" href="./assets-4cdfda30397d809a/app/legal.css">
+<link rel="stylesheet" href="./assets-4090caf3639362c1/app/legal.css">
 </head>
 <body>
 <header><nav aria-label="サイト内">
@@ -15,7 +15,7 @@
 </nav></header>
 <main>
 <h1>プライバシーポリシー</h1>
-<time datetime="2027-01-01">2027年1月1日 制定</time>
+<time datetime="2027-01-01">2027年1月1日 制定</time>　<time datetime="2027-01-02">2027年1月2日 改定</time>
 <p class="summary">NCS-Rainbow は、車両リースの契約と手続きを管理するブラウザ完結型のアプリです。業務データの処理は端末内で行い、ブラウザから Google のサービスや利用者が選択した保存先に直接接続します。アプリ提供者の独自サーバーを経由しません。</p>
 <h2>Google から取得する情報と目的</h2>
 <ul>
@@ -28,6 +28,14 @@
 <p>契約データは業務用アカウントの Google Drive、メールは Gmail に保存されます。同じアカウントを使う端末間で、業務データやアプリ内の既読状態を共有します。事業所の管理方針に沿って、必要な期間だけ保管してください。</p>
 <p>再表示と同期のため、ブラウザの IndexedDB に契約データのコピー、下書き、メールの一部、同期・再試行情報を保存します。メール本文等のキャッシュは最大500件、合計50 MiBまでです。端末の識別子や接続設定はブラウザに残ります。</p>
 <p>業務用のアクセストークンはメモリとタブ単位の一時領域（sessionStorage）に保持し、ログアウトや失効時に消去します。同じタブでの再開用に画面の識別情報、再ログイン用にメールアドレスと接続設定を保持します。共有端末ではタブを閉じる前にログアウトしてください。</p>
+<h2>Chrome 拡張機能（NCS-Rainbow 契約同期）</h2>
+<p>この拡張機能の対象は、NCS WITH（ps.ncsol.co.jp）と NCS-Rainbow（ncs-rainbow.github.io）の2サイトだけです。契約一覧の照合に必要な情報（契約先名、車両情報、リース料など）と、利用者が取得を指示した契約詳細 PDF を、利用者のブラウザ内だけで直接受け渡します。PDF には氏名、住所、連絡先、支払情報が含まれる場合があります。</p>
+<p>ログイン中のセッションを使って代理店を確認し、契約を検索します。NCS WITH のログイン ID・パスワードは保存しません。拡張機能は取得したデータを開発者や第三者の外部サーバーへ一切送信しません。アプリに取り込んだ後の保存先は上記のとおりです。</p>
+<ul>
+<li>ローカル領域（chrome.storage.local）には、定期チェックの設定と結果（間隔、最終確認日時、差分候補件数）、変更検知用のハッシュ（SHA-256 指紋）だけを保存します。指紋は契約番号や個人情報を復元できない形式です。拡張機能を削除すると、これらの記録も削除されます。</li>
+<li>一時領域（chrome.storage.session）には、自動遷移を予約したタブの ID と予約の有効期限だけを保持します。予約は10分で失効します。</li>
+</ul>
+<p>拡張機能によるデータの利用と受け渡しは契約同期に限り、<a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">限定利用（Limited Use）</a>を含む Chrome ウェブストアのユーザーデータポリシーに従います。</p>
 <h2>外部サービスとバックアップ</h2>
 <p>送信した内容は宛先と CC の受信者に届きます。バックアップを設定した場合は、選択した端末、別の Google Drive または Dropbox に、設定に従い手動または自動で保存します。完全保全を選ぶと、対象メールの本文と添付も含まれます。保存先の権限を制限し、暗号化を利用してください。</p>
 <p>アプリの静的ファイルは GitHub Pages から配信されます。配信や外部サービスへの接続時には、各サービスが IP アドレスなどの通信情報を取り扱います。各サービスにはその提供者のプライバシーポリシーが適用されます。</p>
