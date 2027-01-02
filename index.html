@@ -12,8 +12,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-2962ed5d08954593/app/style.css">
-<script type="module" src="./assets-2962ed5d08954593/app/main.js"></script>
+<link rel="stylesheet" href="./assets-1fb8d97d3bc999e0/app/style.css">
+<script type="module" src="./assets-1fb8d97d3bc999e0/app/main.js"></script>
 </head>
 <body>
 <main id="frame-blocked" class="access" hidden>
@@ -605,8 +605,31 @@
 </div>
 </div>
 <section class="section import-settings" id="import-settings" aria-labelledby="import-title" hidden>
-<h2 id="import-title">契約PDFの新規登録</h2>
+<h2 id="import-title">契約PDFの取込・更新</h2>
 <div class="section-body">
+<div id="ncs-sync" hidden>
+<div class="ncs-identity">
+<strong>NCS レインボークラブ</strong>
+<span id="ncs-status" role="status"></span>
+<span id="ncs-agency" hidden></span>
+</div>
+<div class="import-actions">
+<label id="ncs-limit-field" hidden>デモ上限
+<select id="ncs-limit">
+<option value="5">5件</option>
+<option value="10" selected>10件</option>
+<option value="20">20件</option>
+<option value="30">30件</option>
+</select>
+</label>
+<button type="button" class="button primary" id="ncs-open" hidden>NCSを開く</button>
+<button type="button" class="button primary" id="ncs-diff" hidden>NCSから差分確認</button>
+<button type="button" class="button secondary" id="ncs-full" hidden>全件再確認</button>
+<button type="button" class="button secondary" id="ncs-cancel" hidden>中断</button>
+</div>
+<progress id="ncs-progress" aria-label="NCS同期の進捗" hidden></progress>
+<p id="ncs-result" role="status" hidden></p>
+</div>
 <button type="button" class="import-drop" id="import-drop">
 <span class="import-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span>
 <strong>契約詳細PDFを選択・ドロップ</strong>
@@ -614,14 +637,23 @@
 </button>
 <input type="file" id="import-files" accept=".pdf,application/pdf" multiple hidden>
 <div id="import-review" hidden>
+<div id="import-agency" hidden>
+<span>NCS代理店</span>
+<strong id="import-agency-name"></strong>
+<span id="import-agency-warning" role="alert" hidden>設定の会社名と異なります</span>
+</div>
 <div class="import-toolbar">
 <p id="import-progress" role="status"></p>
 <div class="import-actions">
+<button type="button" class="button secondary" id="import-duplicates" aria-controls="import-list" aria-expanded="false" hidden>重複を表示</button>
 <button type="button" class="button secondary" id="import-clear">取込一覧をクリア</button>
-<button type="button" class="button primary" id="import-save">選択した契約を一括登録</button>
+<button type="button" class="button primary" id="import-save">選択した契約を一括反映</button>
 </div>
 </div>
+<p id="import-error" role="alert" hidden></p>
+<fieldset id="import-choices" aria-label="反映する契約">
 <ul class="import-list" id="import-list" aria-label="ファイルごとの取込結果"></ul>
+</fieldset>
 </div>
 </div>
 </section>
