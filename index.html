@@ -12,8 +12,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./lease-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./lease-apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="./assets-3ba06bb27950a94e/app/style.css">
-<script type="module" src="./assets-3ba06bb27950a94e/app/main.js"></script>
+<link rel="stylesheet" href="./assets-c6b0aee9d47aaf8e/app/style.css">
+<script type="module" src="./assets-c6b0aee9d47aaf8e/app/main.js"></script>
 </head>
 <body>
 <main id="frame-blocked" class="access" hidden>
@@ -290,7 +290,12 @@
 <strong>業務専用アカウントをおすすめします</strong>
 <p id="account-advice"></p>
 </div>
+<div class="status-toasts">
 <div id="sync-toast" role="status" hidden></div>
+<div id="save-toast" role="status" aria-atomic="true" hidden>
+<span></span><button type="button" aria-label="保存エラーを閉じる" hidden>閉じる</button>
+</div>
+</div>
 <div class="intro">
 <div><div class="registry-heading"><h1 id="view-title" tabindex="-1">契約検索</h1><span class="contract-count" id="heading-contract-count" role="status" hidden></span></div><p id="source-name" role="status"></p></div>
 <div class="header-actions" id="contract-actions">
@@ -440,6 +445,7 @@
 </header>
 <div class="new-lease-step-content">
 <p id="new-lease-step-parties" class="operations-contract"></p>
+<p id="new-lease-step-wait" role="status" hidden>保存中…</p>
 <div id="new-lease-send-panel" class="new-lease-mail-panel" hidden>
 <p id="new-lease-send-status" class="new-lease-dialog-status" role="status"></p>
 <section id="new-lease-sent-detail" class="new-lease-sent-detail" aria-label="送信済みメール" hidden></section>
@@ -799,7 +805,6 @@
 <small>対象はこの案内月の印刷分です。</small>
 </span>
 </label>
-<p id="monthly-notice-confirm-status" role="status" hidden></p>
 <div class="operations-actions">
 <button type="button" class="button secondary" id="monthly-notice-confirm-cancel">戻る</button>
 <button type="submit" class="button primary" id="monthly-notice-confirm-save">反映する</button>
@@ -811,13 +816,13 @@
 <h2 id="management-step-title"></h2>
 <p id="management-step-contract" class="operations-contract"></p>
 <p id="management-step-target" class="operations-contract" hidden></p>
-<p id="management-step-planned" class="operations-contract" hidden></p>
 <div class="operations-fields">
+<label>予定日<input id="management-step-planned" type="date"></label>
 <label><span id="management-step-date-label">完了日</span><input id="management-step-date" type="date"></label>
+</div>
 <label id="management-step-direction-field" hidden>方針
 <select id="management-step-direction"><option value="">選択してください</option></select>
 </label>
-</div>
 <label>備考<textarea id="management-step-memo" rows="3" maxlength="500"></textarea></label>
 <details id="management-step-legacy-details" hidden>
 <summary>統合前の方針決定の備考</summary>
@@ -828,6 +833,28 @@
 <div class="operations-actions">
 <button type="button" class="button secondary" id="management-step-cancel">閉じる</button>
 <button type="submit" class="button primary" id="management-step-save">保存</button>
+</div>
+</form>
+</dialog>
+<dialog id="operations-dialog" class="operations-dialog" aria-labelledby="operations-title">
+<form id="operations-form" class="operations-form">
+<h2 id="operations-title">対応状況</h2>
+<p id="operations-contract" class="operations-contract"></p>
+<div class="operations-fields">
+<label>進捗<select name="stage" required></select></label>
+<label><span id="operations-outcome-label">対応方針</span>
+<select name="outcome"><option value="">未決定</option></select>
+</label>
+</div>
+<div class="operations-fields">
+<label>案内日<input name="date" type="date"></label>
+<label hidden>契約終了日<input name="endedOn" type="date"></label>
+</div>
+<label>対応メモ<textarea name="note" rows="3" maxlength="500"></textarea></label>
+<p role="alert" hidden></p>
+<div class="operations-actions">
+<button type="button" class="button secondary" id="operations-cancel">閉じる</button>
+<button type="submit" class="button primary" id="operations-save">保存</button>
 </div>
 </form>
 </dialog>
